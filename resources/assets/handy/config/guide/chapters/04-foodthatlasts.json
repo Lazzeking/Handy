@@ -1,0 +1,133 @@
+// Chapter 4: Food That Lasts. Text lives in lang/en.json under chapter-foodthatlasts-* and obj-foodthatlasts-*.
+// Every field is described in docs/guide-format.md
+{
+	code: "foodthatlasts",
+	order: 4,
+	icon: { type: "block", code: "crock-blue-fired" },
+	requires: ["clayandfire"],
+	objectives: [
+		{
+			code: "hoe",
+			icon: { type: "item", code: "hoe-flint" },
+			stages: [
+				{ code: "surface", needs: [{ attribute: "knappable", quantity: 2, keep: 1, name: "handy:need-knappable" }] },
+				{ code: "chip", when: { type: "block", match: ["knappingsurface"], mode: "present" }, pick: ["hoehead-*"] },
+				{ code: "craft", when: { type: "have", match: ["hoehead-*"] }, needs: [{ match: ["stick"] }], gridGhost: true }
+			],
+			goal: { type: "have", match: ["hoe-*"] }
+		},
+		{
+			code: "seeds",
+			icon: { type: "item", code: "seeds-carrot" },
+			goal: { type: "have", match: ["seeds-*"] }
+		},
+		{
+			code: "plant",
+			key: true,
+			icon: { type: "block", code: "crop-carrot-1" },
+			handbook: "gamemechanicinfo-farming",
+			// Stage 1 only exists when a seed has just been planted; wild crops spawn grown.
+			goal: { type: "block", match: ["crop-*-1"], mode: "appears" }
+		},
+		{
+			code: "harvest",
+			icon: { type: "item", code: "vegetable-carrot" },
+			// Wild crops also drop vegetables and grain, so this only counts once something was planted.
+			requires: ["plant"],
+			goal: {
+				type: "have",
+				match: [
+					"vegetable-carrot", "vegetable-cabbage", "vegetable-onion", "vegetable-turnip",
+					"vegetable-parsnip", "vegetable-pumpkin", "vegetable-cassava", "grain-*"
+				]
+			}
+		},
+		{
+			code: "fence",
+			optional: true,
+			icon: { type: "block", code: "roughhewnfence-oak-ew-free" },
+			// Animals wandering around near your field
+			revealWhen: {
+				allOf: [
+					{ type: "entity", match: ["hare-*", "deer-*", "pig-*", "sheep-*", "goat-*", "chicken-*"], radius: 12 },
+					{ type: "block", match: ["farmland-*"], mode: "present" }
+				]
+			},
+			goal: {
+				allOf: [
+					{ type: "block", match: ["roughhewnfence-*", "woodenfence-*", "drystonefence-*"], mode: "appears" },
+					{ type: "block", match: ["farmland-*"], mode: "present" }
+				]
+			}
+		},
+		{
+			code: "cellar",
+			key: true,
+			icon: { type: "block", code: "crock-blue-fired" },
+			handbook: "gamemechanicinfo-foodpreservation",
+			readout: "cellar",
+			stages: [
+				{ code: "dig" },
+				{ code: "seal", when: { type: "room" } },
+				// Closed: the readout shows what still lets warmth in
+				{ code: "improve", when: { type: "room", enclosed: true } }
+			],
+			goal: { type: "room", cellarQuality: 0.9 }
+		},
+		{
+			code: "crock",
+			optional: true,
+			icon: { type: "block", code: "crock-blue-fired" },
+			handbook: "gamemechanicinfo-foodpreservation",
+			stages: [
+				{ code: "start" },
+				{ code: "shape", when: { type: "block", match: ["clayform"], mode: "present" }, pick: ["crock-*-raw"] },
+				{ code: "fire", when: { type: "have", match: ["crock-*-raw"] } },
+				{ code: "fill", when: { type: "have", match: ["crock-*-fired"] } },
+				{ code: "seal", when: { type: "block", match: ["crock-*-fired"], mode: "present" }, needs: [{ attribute: "canSealCrock", name: "handy:need-sealant" }] }
+			],
+			goal: {
+				anyOf: [
+					{ type: "have", match: ["crock-*-fired"], attributes: { sealed: true } },
+					{ type: "block", match: ["crock-*-fired"], attributes: { sealed: true }, mode: "present" }
+				]
+			}
+		},
+		{
+			code: "rope",
+			optional: true,
+			icon: { type: "item", code: "rope" },
+			goal: {
+				anyOf: [
+					{ type: "have", match: ["rope"] },
+					{ type: "objective", code: "settlingin/armor" }
+				]
+			}
+		},
+		{
+			code: "animals",
+			icon: { type: "block", code: "trough-genericwood-small-ns" },
+			recipe: ["trough-genericwood-small-ns", "trough-genericwood-large-*"],
+			handbook: "gamemechanicinfo-animalhusbandry",
+			revealWhen: { type: "entity", match: ["chicken-*", "pig-*", "sheep-*", "goat-*"], radius: 12 },
+			stages: [
+				{ code: "craft" },
+				{ code: "place", when: { type: "have", match: ["trough-*"] } }
+			],
+			goal: { type: "block", match: ["trough-*"] }
+		},
+		{
+			code: "bees",
+			icon: { type: "block", code: "skep-reed-empty-east" },
+			recipe: ["skep-*-empty-east"],
+			handbook: "gamemechanicinfo-animalhusbandry",
+			revealWhen: { type: "block", match: ["wildbeehive-*"], mode: "present" },
+			stages: [
+				{ code: "craft" },
+				{ code: "place", when: { type: "have", match: ["skep-*-empty-*"] } },
+				{ code: "wait", when: { type: "block", match: ["skep-*-empty-*"], mode: "present" } }
+			],
+			goal: { type: "block", match: ["skep-*-populated-*"], mode: "present" }
+		}
+	]
+}

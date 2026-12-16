@@ -1,0 +1,134 @@
+// Chapter 1: First Day. Text lives in lang/en.json under chapter-firstday-* and obj-firstday-*.
+// Every field is described in docs/guide-format.md
+{
+	code: "firstday",
+	order: 1,
+	icon: { type: "item", code: "knife-generic-flint" },
+	requires: [],
+	objectives: [
+		{
+			// Everything the knife and the axe take, before making either
+			code: "materials",
+			icon: { type: "item", code: "flint" },
+			recipe: [],
+			gather: ["knife", "axe"]
+		},
+		{
+			code: "knife",
+			key: true,
+			icon: { type: "item", code: "knife-generic-flint" },
+			handbook: "craftinginfo-knapping",
+			stages: [
+				{ code: "surface", needs: [{ attribute: "knappable", quantity: 2, keep: 1, name: "handy:need-knappable" }] },
+				{ code: "chip", when: { type: "block", match: ["knappingsurface"], mode: "present" }, pick: ["knifeblade-*"] },
+				{ code: "craft", when: { type: "have", match: ["knifeblade-*"] }, needs: [{ match: ["stick"] }], gridGhost: true }
+			],
+			goal: { type: "have", match: ["knife-generic-*"] }
+		},
+		{
+			code: "axe",
+			key: true,
+			icon: { type: "item", code: "axe-flint" },
+			handbook: "craftinginfo-knapping",
+			stages: [
+				{ code: "surface", needs: [{ attribute: "knappable", quantity: 2, keep: 1, name: "handy:need-knappable" }] },
+				{ code: "chip", when: { type: "block", match: ["knappingsurface"], mode: "present" }, pick: ["axehead-*"] },
+				{ code: "craft", when: { type: "have", match: ["axehead-*"] }, needs: [{ match: ["stick"] }], gridGhost: true }
+			],
+			goal: { type: "have", match: ["axe-*"] }
+		},
+		{
+			code: "drygrass",
+			icon: { type: "item", code: "drygrass" },
+			recipe: [],
+			// Enough for the day: the firepit (1), a firestarter (1) and two torches (2 each)
+			goal: { type: "have", match: ["drygrass"], quantity: 6 }
+		},
+		{
+			code: "basket",
+			icon: { type: "item", code: "basket-normal-reed" },
+			stages: [
+				{ code: "craft", needs: [{ match: ["cattailtops", "papyrustops"], quantity: 10, sameKind: true, name: "handy:need-reeds" }], gridGhost: true },
+				{ code: "wear", when: { type: "have", match: ["basket-normal-*"] } }
+			],
+			goal: { type: "have", match: ["basket-normal-*"], slot: "bag" }
+		},
+		{
+			code: "reedchest",
+			optional: true,
+			icon: { type: "block", code: "stationarybasket-east" },
+			stages: [
+				{ code: "craft", needs: [{ match: ["cattailtops", "papyrustops"], quantity: 24, sameKind: true, name: "handy:need-reeds" }], gridGhost: true },
+				{ code: "place", when: { type: "have", match: ["stationarybasket-*"] } }
+			],
+			// Set down, not just made: ruins have old reed chests with the same code, but those were there already, so
+			// they never "appear"
+			goal: { type: "block", match: ["stationarybasket-*"], mode: "appears" }
+		},
+		{
+			code: "food",
+			icon: { type: "item", code: "fruit-blueberry" },
+			// Any item with nutrition values does it; these are the common early ones
+			examples: [
+				"fruit-blueberry", "fruit-cranberry", "mushroom-fieldmushroom-normal", "bushmeat-raw",
+				"redmeat-raw", "fishraw-freshwater-perch-european-adult", "insect-grub"
+			],
+			goal: { type: "have", nutrition: true }
+		},
+		{
+			code: "firewood",
+			icon: { type: "item", code: "firewood" },
+			stages: [
+				{ code: "chop" },
+				{ code: "craft", when: { type: "have", match: ["log-*"] }, gridGhost: true }
+			],
+			// Half a stack: the firepit takes 4, the rest keeps it burning and starts the next one
+			goal: { type: "have", match: ["firewood"], quantity: 16 }
+		},
+		{
+			code: "firepit",
+			key: true,
+			icon: { type: "block", code: "firepit-lit" },
+			handbook: "block-firepit-lit",
+			recipe: ["firestarter"],
+			stages: [
+				{ code: "grass", needs: [{ match: ["drygrass"] }] },
+				{ code: "wood", when: { type: "block", match: ["firepit-construct*"], mode: "present" }, needs: [{ match: ["firewood"], quantity: 4 }] },
+				// The firestarter: a dry grass and two sticks
+				{ code: "starter", when: { type: "block", match: ["firepit-cold"], mode: "present" }, needs: [{ match: ["drygrass"] }, { match: ["stick"], quantity: 2 }], gridGhost: true },
+				{ code: "light", when: { allOf: [
+					{ type: "block", match: ["firepit-cold"], mode: "present" },
+					{ type: "have", match: ["firestarter"] }
+				] } }
+			],
+			goal: { type: "block", match: ["firepit-lit"] }
+		},
+		{
+			code: "torch",
+			icon: { type: "block", code: "torch-basic-lit-up" },
+			// The grid makes it unlit; it is lit in the firepit
+			recipe: ["torch-basic-extinct-*"],
+			stages: [
+				{ code: "craft", needs: [{ match: ["drygrass"], quantity: 2 }, { match: ["stick"] }], gridGhost: true },
+				{ code: "light", when: { type: "have", match: ["torch-basic-extinct-*"] } }
+			],
+			goal: { type: "have", match: ["torch-basic-lit-*"] }
+		},
+		{
+			code: "weapon",
+			icon: { type: "item", code: "spear-generic-flint" },
+			stages: [
+				{ code: "surface", needs: [{ attribute: "knappable", quantity: 2, keep: 1, name: "handy:need-knappable" }] },
+				{ code: "chip", when: { type: "block", match: ["knappingsurface"], mode: "present" }, pick: ["spearhead-*"] },
+				{ code: "craft", when: { type: "have", match: ["spearhead-*"] }, needs: [{ match: ["stick"] }], gridGhost: true }
+			],
+			goal: { type: "have", match: ["spear-generic-*", "club-generic-wood"] }
+		},
+		{
+			code: "shelter",
+			icon: { type: "block", code: "torch-basic-lit-up" },
+			// Forgiving: a crude door, a fence or a gap is fine for the first night
+			goal: { type: "room", lenient: true }
+		}
+	]
+}

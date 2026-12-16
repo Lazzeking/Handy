@@ -1,0 +1,4 @@
+{
+	// Colours and checks JSON5, which the game's asset files use
+	"recommendations": ["blueglassblock.better-json5"]
+}

@@ -1,0 +1,146 @@
+// Chapter 5: Copper. Text lives in lang/en.json under chapter-copper-* and obj-copper-*.
+// Every field is described in docs/guide-format.md
+{
+	code: "copper",
+	order: 5,
+	icon: { type: "item", code: "nugget-nativecopper" },
+	requires: ["foodthatlasts"],
+	objectives: [
+		{
+			code: "findcopper",
+			key: true,
+			icon: { type: "item", code: "nugget-nativecopper" },
+			recipe: [],
+			goal: { type: "have", match: ["nugget-nativecopper", "nugget-malachite"] }
+		},
+		{
+			code: "pan",
+			optional: true,
+			icon: { type: "block", code: "pan-wooden" },
+			goal: { type: "have", match: ["pan-wooden"] }
+		},
+		{
+			code: "tongs",
+			key: true,
+			icon: { type: "item", code: "tongs" },
+			stages: [
+				{ code: "craft", needs: [{ match: ["stick"], quantity: 6 }, { match: ["rope"] }], gridGhost: true }
+			],
+			goal: { type: "have", match: ["tongs", "tongsmetal-*"] }
+		},
+		{
+			code: "charcoal",
+			key: true,
+			icon: { type: "item", code: "charcoal" },
+			handbook: "craftinginfo-charcoalburning",
+			// Followed through the blocks nearby: stacked firewood, the firepit on top, the burning pit, the charcoal left
+			stages: [
+				{ code: "dig" },
+				{ code: "fill", when: { type: "block", match: ["groundstorage"], mode: "present" } },
+				{ code: "light", when: { allOf: [
+					{ type: "block", match: ["groundstorage"], mode: "present" },
+					{ type: "block", match: ["firepit-construct*", "firepit-cold"], mode: "present" }
+				] } },
+				{ code: "seal", when: { type: "block", match: ["charcoalpit"], mode: "present" } },
+				{ code: "collect", when: { type: "block", match: ["charcoalpile-*"], mode: "present" } }
+			],
+			goal: { type: "have", match: ["charcoal"] }
+		},
+		{
+			code: "crucible",
+			icon: { type: "block", code: "crucible-blue-fired" },
+			handbook: "craftinginfo-smelting",
+			stages: [
+				{ code: "start" },
+				{ code: "shape", when: { type: "block", match: ["clayform"], mode: "present" }, pick: ["crucible-*-raw"] },
+				{ code: "fire", when: { type: "have", match: ["crucible-*-raw"] } }
+			],
+			goal: { type: "have", match: ["crucible-*-fired", "crucible-*-smelted"] }
+		},
+		{
+			code: "molds",
+			icon: { type: "block", code: "toolmold-blue-fired-pickaxe" },
+			handbook: "craftinginfo-smelting",
+			stages: [
+				{ code: "start" },
+				{ code: "shape", when: { type: "block", match: ["clayform"], mode: "present" }, pick: ["toolmold-*-raw-pickaxe", "toolmold-*-raw-hammer"] },
+				{ code: "fire", when: { type: "have", match: ["toolmold-*-raw-pickaxe", "toolmold-*-raw-hammer"] } }
+			],
+			goal: { type: "have", match: ["toolmold-*-fired-pickaxe", "toolmold-*-fired-hammer"] }
+		},
+		{
+			code: "smelt",
+			key: true,
+			icon: { type: "block", code: "crucible-blue-smelted" },
+			handbook: "craftinginfo-smelting",
+			stages: [
+				// 20 nuggets fill one tool mold
+				{ code: "load", needs: [
+					{ match: ["crucible-*-fired"] },
+					{ match: ["nugget-nativecopper", "nugget-malachite"], quantity: 20, name: "handy:need-coppernuggets" },
+					{ match: ["charcoal"], quantity: 4 }
+				] },
+				// The crucible has gone into the lit firepit
+				{ code: "melt", when: { allOf: [
+					{ type: "block", match: ["firepit-lit"], mode: "present" },
+					{ not: { type: "have", match: ["crucible-*-fired"] } }
+				] } }
+			],
+			goal: { type: "have", match: ["crucible-*-smelted"] }
+		},
+		{
+			code: "pickaxe",
+			key: true,
+			icon: { type: "item", code: "pickaxe-copper" },
+			handbook: "craftinginfo-smelting",
+			stages: [
+				{ code: "pour" },
+				{ code: "craft", when: { type: "have", match: ["pickaxehead-*"] }, needs: [{ match: ["stick"] }], gridGhost: true }
+			],
+			goal: { type: "have", match: ["pickaxe-*"] }
+		},
+		{
+			code: "hammer",
+			icon: { type: "item", code: "hammer-copper" },
+			handbook: "craftinginfo-smelting",
+			stages: [
+				{ code: "pour" },
+				{ code: "craft", when: { type: "have", match: ["hammerhead-*"] }, needs: [{ match: ["stick"] }], gridGhost: true }
+			],
+			goal: { type: "have", match: ["hammer-*"] }
+		},
+		{
+			code: "propick",
+			icon: { type: "item", code: "prospectingpick-copper" },
+			handbook: "gamemechanicinfo-prospecting",
+			stages: [
+				{ code: "start" },
+				{ code: "shape", when: { type: "block", match: ["clayform"], mode: "present" }, pick: ["toolmold-*-raw-prospectingpick"] },
+				{ code: "fire", when: { type: "have", match: ["toolmold-*-raw-prospectingpick"] } },
+				{ code: "pour", when: { type: "have", match: ["toolmold-*-fired-prospectingpick"] } },
+				{ code: "craft", when: { type: "have", match: ["prospectingpickhead-*"] }, needs: [{ match: ["stick"] }], gridGhost: true }
+			],
+			goal: { type: "have", match: ["prospectingpick-*"] }
+		},
+		{
+			code: "prospect",
+			icon: { type: "item", code: "prospectingpick-copper" },
+			recipe: [],
+			handbook: "gamemechanicinfo-prospecting",
+			requires: ["propick"],
+			// ProspectWatch spots the reading in chat
+			goal: { type: "signal", code: "handy:prospected" }
+		},
+		{
+			code: "mineore",
+			optional: true,
+			icon: { type: "item", code: "ore-poor-nativecopper-granite" },
+			// The grid shows crushing: copper ore of every grade and rock with a hammer, making nuggets
+			recipe: ["nugget-nativecopper", "nugget-malachite"],
+			// The recipe takes any hammer; at this point the player has the copper one
+			recipeUse: ["hammer-copper"],
+			// Surface copper drops nuggets; only a mined deposit drops ore items.
+			goal: { type: "have", match: ["ore-*-nativecopper-*", "ore-*-malachite-*"] }
+		}
+	]
+}

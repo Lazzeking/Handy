@@ -1,0 +1,22 @@
+## Version 0.1.0 (unreleased)
+
+- First public version! A guide for new players from your first day all the way to a bronze anvil, steps tick by themselves and stuff you already did gets noticed
+- Some steps only show up when they happen to you, getting cold, getting hurt, starving or going a bit temporally wobbly, instead of a wall of survival tips you'd skip anyway (i would)
+- More of those, a wolf or a drifter getting close, getting caught outside at night, fall showing up with winter behind it, your first temporal storm, meeting a trader, animals you could keep and a wild bee hive. You find them by playing, not by reading
+- Dying doesn't count as healing up, nice try
+- Some steps now wait until they make sense, cooking meat once you've got some, armor after something bites you, the floor-is-a-shelf trick once your bags are full
+- And some for mistakes you didn't know you made, rotten food, a torch that burned out, dying with all your stuff on you, and a heads up before a tool breaks, not after
+- A panel under the minimap with what to do now and what to gather, Shift+K turns it off
+- K opens the full guide with tips, recipes and handbook links, Ctrl+K plays a 3D replay of knapping or clay forming, it says what it's showing and gets out of the way once you're past that bit
+- Other mods can bring their own guide now, you pick it from the window title and turn off the ones you dont care about (mine included, i won't cry, much)
+- Follow chapters or single steps, redo them, or just say you know them already, "I know this one" on a step and "I already know this chapter" up top, for the veterans who are only here for the jokes
+- Glowing bag slots for your basket and a cellar readout
+- Steps for reed chests, a door, putting your base on the map (only if the server lets you have one) and a prospecting pick, because digging random holes hoping for copper was my whole strategy for way too long
+- The pit kiln step knows when it's burning, so it stops telling you to light something that's already on fire
+- When it's time to craft something the crafting grid shows the recipe faded in, right where things go and made from your own stuff, because apparently a blade on a stick was rocket science for me the first time too
+- Turns off the game's own tutorial (there's a setting), client only
+- Finished steps don't always just say "Done", steps can have their own lines too
+- A few jokes hiding around, rare enough not to get in the way (`Jokes` turns them off)
+- When a game update breaks something i hook into, only that bit turns off and the log says why, instead of the whole mod faceplanting like my first knapping attempts. The vanilla tutorial is only touched with `DisableVanillaTutorial` on
+- Checks everything the guide points at when a world loads and lists whats missing in the log, so my typos get caught by the mod instead of by you
+- Lighter on frames, the block check around you is spread out and skips stuff that can't matter, and the panel only redraws when something actually changed (turns out redrawing the same text every second wasn't a feature)

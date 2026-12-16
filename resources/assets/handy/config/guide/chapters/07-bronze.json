@@ -1,0 +1,71 @@
+// Chapter 7: Bronze. Text lives in lang/en.json under chapter-bronze-* and obj-bronze-*.
+// Every field is described in docs/guide-format.md
+{
+	code: "bronze",
+	order: 7,
+	icon: { type: "block", code: "anvil-tinbronze" },
+	requires: ["smithing"],
+	objectives: [
+		{
+			code: "findalloy",
+			icon: { type: "item", code: "nugget-cassiterite" },
+			recipe: [],
+			// Tin for tin bronze, zinc and bismuth for bismuth bronze
+			examples: ["nugget-cassiterite", "nugget-sphalerite", "nugget-bismuthinite"],
+			goal: { type: "have", match: [
+				"nugget-cassiterite", "nugget-sphalerite", "nugget-bismuthinite",
+				"ore-*-cassiterite-*", "ore-*-sphalerite-*", "ore-*-bismuthinite-*"
+			] }
+		},
+		{
+			code: "mix",
+			icon: { type: "item", code: "ingot-tinbronze" },
+			recipe: [],
+			// The ingot's handbook page lists the alloy ratios
+			handbook: "item-ingot-tinbronze",
+			stages: [
+				{ code: "load", needs: [{ match: ["crucible-*-fired"] }, { match: ["charcoal"], quantity: 4 }] },
+				// Same as smelting copper, the crucible has gone into the lit firepit
+				{ code: "melt", when: { allOf: [
+					{ type: "block", match: ["firepit-lit"], mode: "present" },
+					{ not: { type: "have", match: ["crucible-*-fired"] } }
+				] } },
+				{ code: "pour", when: { type: "have", match: ["crucible-*-smelted"] }, needs: [{ match: ["tongs", "tongsmetal-*"], name: "handy:need-tongs" }] }
+			],
+			// Anything bronze counts, an ingot or a tool head straight from the mold
+			goal: { type: "have", match: ["*-tinbronze", "*-bismuthbronze", "*-blackbronze"] }
+		},
+		{
+			code: "tools",
+			icon: { type: "item", code: "pickaxe-tinbronze" },
+			handbook: "craftinginfo-smelting",
+			recipe: ["pickaxe-*bronze", "axe-*bronze", "shovel-*bronze"],
+			stages: [
+				{ code: "pour" },
+				{ code: "craft", when: { type: "have", match: ["pickaxehead-*bronze", "axehead-*bronze", "shovelhead-*bronze"] }, needs: [{ match: ["stick"] }], gridGhost: true }
+			],
+			goal: { type: "have", match: ["pickaxe-*bronze", "axe-*bronze", "shovel-*bronze"] }
+		},
+		{
+			code: "anvil",
+			key: true,
+			icon: { type: "block", code: "anvil-tinbronze" },
+			handbook: "craftinginfo-smithing",
+			stages: [
+				// The copper anvil's mold works again if it survived
+				{ code: "mold", pick: ["toolmold-*-raw-anvil"] },
+				{ code: "smelt", when: { anyOf: [
+					{ type: "have", match: ["toolmold-*-fired-anvil"] },
+					{ type: "block", match: ["toolmold-*-fired-anvil"], mode: "present" }
+				] } },
+				{ code: "pour", when: { type: "have", match: ["crucible-*-smelted"] }, needs: [{ match: ["tongs", "tongsmetal-*"], name: "handy:need-tongs" }] }
+			],
+			goal: {
+				anyOf: [
+					{ type: "have", match: ["anvil-*bronze"] },
+					{ type: "block", match: ["anvil-*bronze"], mode: "appears" }
+				]
+			}
+		}
+	]
+}

@@ -1,0 +1,6 @@
+// Handy's own guide: the survival basics, first among the guides. Another mod's guide.json looks the same, every field
+// is optional (docs/modding.md).
+{
+	order: 0,
+	icon: { type: "item", code: "knife-generic-flint" }
+}

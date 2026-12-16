@@ -1,0 +1,16 @@
+{
+    "type": "code",
+    "modid": "handy",
+    "name": "Handy",
+    "authors": [
+        "Lazzeking"
+    ],
+    "version": "0.1.0",
+    "side": "Client",
+    "requiredOnClient": false,
+    "requiredOnServer": false,
+    "dependencies": {
+        "game": "1.22.0"
+    },
+    "description": "New to the game? Yeah you probably need this."
+}

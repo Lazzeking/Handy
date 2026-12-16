@@ -1,0 +1,118 @@
+// Chapter 0: Staying Alive. Text lives in lang/en.json under chapter-alive-* and obj-alive-*.
+// Every field is described in docs/guide-format.md
+// Nothing here shows up until it happens to you, the chapter itself opens with the first one, and its order of 0 puts
+// it ahead of the others so the panel jumps to it right when it matters
+{
+	code: "alive",
+	order: 0,
+	icon: { type: "item", code: "bandage-clean" },
+	requires: [],
+	objectives: [
+		{
+			code: "cold",
+			icon: { type: "block", code: "firepit-lit" },
+			recipe: [],
+			handbook: "gamemechanicinfo-weather",
+			revealWhen: { type: "player", stat: "bodyTemp", below: 36 },
+			goal: { type: "player", stat: "bodyTemp", above: 36.5 }
+		},
+		{
+			code: "hurt",
+			icon: { type: "item", code: "poultice-reed-horsetail" },
+			recipe: [],
+			revealWhen: { type: "player", stat: "health", below: 0.4 },
+			goal: { type: "player", stat: "health", above: 0.9 }
+		},
+		{
+			code: "hungry",
+			icon: { type: "item", code: "redmeat-cooked" },
+			recipe: [],
+			revealWhen: { type: "player", stat: "saturation", below: 0.2 },
+			goal: { type: "player", stat: "saturation", above: 0.6 }
+		},
+		{
+			code: "unstable",
+			icon: { type: "item", code: "gear-temporal" },
+			recipe: [],
+			handbook: "gamemechanicinfo-temporalstability",
+			revealWhen: { type: "player", stat: "stability", below: 0.5 },
+			goal: { type: "player", stat: "stability", above: 0.8 }
+		},
+		{
+			code: "predator",
+			icon: { type: "item", code: "spear-generic-flint" },
+			recipe: [],
+			revealWhen: { type: "entity", match: ["wolf-*", "bear-*", "hyena-*"], radius: 12 },
+			// Got away or dealt with it, either way it's gone
+			goal: { not: { type: "entity", match: ["wolf-*", "bear-*", "hyena-*"], radius: 32 } }
+		},
+		{
+			code: "drifter",
+			icon: { type: "block", code: "torch-basic-lit-up" },
+			recipe: [],
+			handbook: "gamemechanicinfo-temporalstability",
+			revealWhen: { type: "entity", match: ["drifter-*"], radius: 12 },
+			goal: { not: { type: "entity", match: ["drifter-*"], radius: 32 } }
+		},
+		{
+			code: "night",
+			icon: { type: "block", code: "bed-hay-head-north" },
+			recipe: [],
+			// Only for someone caught out in the dark, the first day's shelter step already covers the rest
+			revealWhen: { allOf: [{ type: "world", is: "night" }, { not: { type: "objective", code: "firstday/shelter" } }] },
+			goal: { type: "room", lenient: true }
+		},
+		{
+			code: "winter",
+			icon: { type: "item", code: "firewood" },
+			recipe: [],
+			handbook: "gamemechanicinfo-foodpreservation",
+			revealWhen: { type: "world", is: "fall" },
+			stages: [
+				{ code: "wood" },
+				{ code: "food", when: { type: "have", match: ["firewood"], quantity: 32 } }
+			],
+			goal: {
+				allOf: [
+					{ type: "have", match: ["firewood"], quantity: 32 },
+					{ anyOf: [
+						{ type: "have", match: ["crock-*-fired"], attributes: { sealed: true } },
+						{ type: "block", match: ["crock-*-fired"], attributes: { sealed: true }, mode: "present" }
+					] }
+				]
+			}
+		},
+		{
+			code: "rot",
+			icon: { type: "item", code: "rot" },
+			recipe: [],
+			handbook: "gamemechanicinfo-foodpreservation",
+			revealWhen: { type: "have", match: ["rot"] },
+			// Done once it's out of your bags, anything already done elsewhere would tick it the moment it shows up
+			goal: { not: { type: "have", match: ["rot"] } }
+		},
+		{
+			code: "torch",
+			icon: { type: "block", code: "torch-basic-lit-up" },
+			recipe: ["torch-basic-extinct-up"],
+			revealWhen: { type: "have", match: ["torch-*-burnedout-*"] },
+			goal: { type: "have", match: ["torch-*-lit-*"] }
+		},
+		{
+			code: "died",
+			icon: { type: "item", code: "bandage-clean" },
+			recipe: [],
+			// Only where dying drops your stuff
+			revealWhen: { allOf: [{ type: "signal", code: "handy:died" }, { not: { type: "world", is: "keepinventory" } }] },
+			goal: { type: "player", stat: "deathDistance", below: 5 }
+		},
+		{
+			code: "worntool",
+			icon: { type: "item", code: "axe-flint" },
+			recipe: [],
+			// Every tool of some kind you have is under 15% durability, done once there's one over half
+			revealWhen: { type: "player", stat: "wornTools", above: 0.5 },
+			goal: { type: "player", stat: "wornTools", below: 0.5 }
+		}
+	]
+}

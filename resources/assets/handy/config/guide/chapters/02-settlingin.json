@@ -1,0 +1,141 @@
+// Chapter 2: Settling In. Text lives in lang/en.json under chapter-settlingin-* and obj-settlingin-*.
+// Every field is described in docs/guide-format.md
+{
+	code: "settlingin",
+	order: 2,
+	icon: { type: "block", code: "bed-hay-head-north" },
+	requires: ["firstday"],
+	objectives: [
+		{
+			code: "shovel",
+			key: true,
+			icon: { type: "item", code: "shovel-flint" },
+			stages: [
+				{ code: "surface", needs: [{ attribute: "knappable", quantity: 2, keep: 1, name: "handy:need-knappable" }] },
+				{ code: "chip", when: { type: "block", match: ["knappingsurface"], mode: "present" }, pick: ["shovelhead-*"] },
+				{ code: "craft", when: { type: "have", match: ["shovelhead-*"] }, needs: [{ match: ["stick"] }], gridGhost: true }
+			],
+			goal: { type: "have", match: ["shovel-*"] }
+		},
+		{
+			code: "settle",
+			key: true,
+			icon: { type: "block", code: "bed-hay-head-north" },
+			recipe: [],
+			handbook: "gamemechanicinfo-temporalstability",
+			// A bed or a finished firepit is what tells a base apart from a hole dug for the first night.
+			goal: {
+				type: "room",
+				enclosed: true,
+				contains: ["bed-*", "firepit-extinct", "firepit-lit", "firepit-cold"]
+			}
+		},
+		{
+			code: "door",
+			icon: { type: "block", code: "door-crude" },
+			stages: [
+				// the axe stays in the grid
+				{ code: "craft", needs: [
+					{ match: ["log-placed-*-ud"], quantity: 2, name: "handy:need-log" },
+					{ match: ["stick"], quantity: 3 }
+				], gridGhost: true },
+				{ code: "place", when: { type: "have", match: ["door-*"] } }
+			],
+			goal: { type: "block", match: ["door-*"], mode: "appears" }
+		},
+		{
+			code: "map",
+			// Left out on servers that turn the map off
+			needsMap: true,
+			icon: { type: "item", code: "locatormap-treasures" },
+			recipe: [],
+			stages: [
+				{ code: "open" },
+				{ code: "mark", when: { type: "signal", code: "handy:map-opened" } }
+			],
+			goal: { type: "signal", code: "handy:waypoint-added" }
+		},
+		{
+			code: "bed",
+			optional: true,
+			icon: { type: "block", code: "bed-hay-head-north" },
+			// The hay block first, as the bed is made from it
+			recipe: ["hay-normal-ud", "bed-hay-*"],
+			stages: [
+				{ code: "hay", gridGhost: true },
+				{ code: "craft", when: { type: "have", match: ["hay-normal-ud"], quantity: 3 }, gridGhost: true }
+			],
+			goal: {
+				anyOf: [
+					{ type: "have", match: ["bed-hay-*"] },
+					{ type: "block", match: ["bed-hay-*"], mode: "appears" }
+				]
+			}
+		},
+		{
+			code: "groundstorage",
+			optional: true,
+			icon: { type: "item", code: "stick" },
+			handbook: "gamemechanicinfo-groundstorage",
+			// Shows up the first time your bags are full
+			revealWhen: { type: "player", stat: "freeSlots", below: 1 },
+			goal: { type: "block", match: ["groundstorage"], mode: "appears" }
+		},
+		{
+			code: "light",
+			optional: true,
+			icon: { type: "block", code: "torch-basic-lit-up" },
+			goal: { type: "block", match: ["torch-basic-lit-*"], mode: "appears" }
+		},
+		{
+			code: "hunt",
+			icon: { type: "item", code: "redmeat-raw" },
+			goal: { type: "have", match: ["redmeat-raw", "bushmeat-raw", "poultry-raw"] }
+		},
+		{
+			code: "cookmeat",
+			key: true,
+			icon: { type: "item", code: "redmeat-cooked" },
+			revealWhen: { type: "have", match: ["redmeat-raw", "bushmeat-raw", "poultry-raw"] },
+			goal: { type: "have", match: ["redmeat-cooked", "bushmeat-cooked", "poultry-cooked"] }
+		},
+		{
+			code: "storm",
+			icon: { type: "item", code: "gear-temporal" },
+			recipe: [],
+			handbook: "gamemechanicinfo-temporalstability",
+			// Shows up with the first storm warning, done by sitting one out inside
+			revealWhen: { anyOf: [{ type: "world", is: "stormsoon" }, { type: "world", is: "storm" }] },
+			goal: {
+				anyOf: [
+					{ type: "manual" },
+					{ allOf: [{ type: "world", is: "storm" }, { type: "room", lenient: true }] }
+				]
+			}
+		},
+		{
+			code: "trader",
+			icon: { type: "item", code: "gear-rusty" },
+			recipe: [],
+			revealWhen: { type: "entity", match: ["trader-*"], radius: 12 },
+			goal: { type: "signal", code: "handy:traded" }
+		},
+		{
+			code: "armor",
+			optional: true,
+			icon: { type: "item", code: "armor-body-improvised-wood" },
+			// Getting hit is when armor starts to sound like a good idea
+			revealWhen: { type: "player", stat: "health", below: 0.7 },
+			handbook: "craftinginfo-armor",
+			stages: [
+				{ code: "craft", needs: [
+					{ match: ["rope"], quantity: 3 },
+					{ match: ["drygrass"], quantity: 9 },
+					{ match: ["firewood"], quantity: 14 },
+					{ match: ["knife-*"], keep: 1, name: "handy:need-knife" }
+				], gridGhost: true }
+			],
+			goal: { type: "have", match: ["armor-body-improvised-wood"] }
+		}
+	]
+}

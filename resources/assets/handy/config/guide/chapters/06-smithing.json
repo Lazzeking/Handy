@@ -1,0 +1,98 @@
+// Chapter 6: Smithing. Text lives in lang/en.json under chapter-smithing-* and obj-smithing-*.
+// Every field is described in docs/guide-format.md
+{
+	code: "smithing",
+	order: 6,
+	icon: { type: "block", code: "anvil-copper" },
+	requires: ["copper"],
+	objectives: [
+		{
+			code: "anvil",
+			key: true,
+			icon: { type: "block", code: "anvil-copper" },
+			handbook: "craftinginfo-smithing",
+			stages: [
+				// Enough copper for 900 units, gathered before starting
+				{ code: "mold", needs: [{ match: ["nugget-nativecopper", "nugget-malachite"], quantity: 180, name: "handy:need-coppernuggets" }], pick: ["toolmold-*-raw-anvil"] },
+				// One crucible load at a time: melting while the crucible is empty, pouring while it holds copper
+				{ code: "smelt", when: { anyOf: [
+					{ type: "have", match: ["toolmold-*-fired-anvil"] },
+					{ type: "block", match: ["toolmold-*-fired-anvil"], mode: "present" }
+				] } },
+				{ code: "pour", when: { type: "have", match: ["crucible-*-smelted"] }, needs: [{ match: ["tongs", "tongsmetal-*"], name: "handy:need-tongs" }] }
+			],
+			goal: {
+				anyOf: [
+					{ type: "have", match: ["anvil-*"] },
+					{ type: "block", match: ["anvil-*"], mode: "appears" }
+				]
+			}
+		},
+		{
+			code: "forge",
+			icon: { type: "block", code: "forge" },
+			handbook: "block-forge",
+			stages: [
+				// The recipe takes 7 of one rock
+				{ code: "craft", needs: [{ match: ["cobblestone-*"], quantity: 7, sameKind: true, name: "handy:need-cobblestone" }], gridGhost: true },
+				{ code: "place", when: { type: "have", match: ["forge"] } }
+			],
+			goal: { type: "block", match: ["forge"], mode: "appears" }
+		},
+		{
+			code: "saw",
+			key: true,
+			icon: { type: "item", code: "saw-copper" },
+			handbook: "craftinginfo-smithing",
+			stages: [
+				{ code: "ingot", pick: ["ingotmold-*-raw"] },
+				// An ingot to work, or one being worked; at the forge and anvil, the ingot may be on the anvil
+				{ code: "smith", when: { anyOf: [
+					{ type: "have", match: ["ingot-*", "workitem-*"] },
+					{ allOf: [
+						{ type: "block", match: ["forge"], mode: "present" },
+						{ type: "block", match: ["anvil-*"], mode: "present" }
+					] }
+				] }, needs: [{ match: ["hammer-*"], keep: 1, name: "handy:need-hammer" }] },
+				{ code: "craft", when: { type: "have", match: ["sawblade-*"] }, needs: [{ match: ["stick"] }], gridGhost: true }
+			],
+			goal: { type: "have", match: ["saw-*"] }
+		},
+		{
+			code: "barrel",
+			optional: true,
+			icon: { type: "block", code: "barrel" },
+			// The planks first, as the barrel is made from them
+			recipe: ["plank-*", "barrel"],
+			stages: [
+				{ code: "planks", needs: [{ match: ["saw-*"], keep: 1, name: "handy:need-saw" }, { match: ["log-placed-*"], name: "handy:need-log" }], gridGhost: true },
+				{ code: "craft", when: { type: "have", match: ["plank-*"], quantity: 4 }, needs: [{ match: ["stick"], quantity: 4 }], gridGhost: true }
+			],
+			goal: {
+				anyOf: [
+					{ type: "have", match: ["barrel"] },
+					{ type: "block", match: ["barrel"], mode: "appears" }
+				]
+			}
+		},
+		{
+			code: "leather",
+			optional: true,
+			icon: { type: "item", code: "leather-normal-plain" },
+			recipe: [],
+			handbook: "craftinginfo-leathermaking",
+			// Followed through the hide in the inventory: raw, soaked, scraped, prepared. While it's in a barrel, waiting.
+			stages: [
+				{ code: "soak", needs: [{ match: ["hide-raw-*", "hide-salted-*"], name: "handy:need-hide" }] },
+				{ code: "wait", when: { allOf: [
+					{ type: "block", match: ["barrel"], mode: "present" },
+					{ not: { type: "have", match: ["hide-raw-*", "hide-salted-*"] } }
+				] } },
+				{ code: "scrape", when: { type: "have", match: ["hide-soaked-*"] }, needs: [{ match: ["knife-*"], keep: 1, name: "handy:need-knife" }] },
+				{ code: "tan", when: { type: "have", match: ["hide-scraped-*"] } },
+				{ code: "finish", when: { type: "have", match: ["hide-prepared-*"] } }
+			],
+			goal: { type: "have", match: ["leather-*"] }
+		}
+	]
+}

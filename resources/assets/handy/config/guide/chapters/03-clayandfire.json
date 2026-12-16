@@ -1,0 +1,100 @@
+// Chapter 3: Clay & Fire. Text lives in lang/en.json under chapter-clayandfire-* and obj-clayandfire-*.
+// Every field is described in docs/guide-format.md
+{
+	code: "clayandfire",
+	order: 3,
+	icon: { type: "item", code: "clay-blue" },
+	requires: ["settlingin"],
+	objectives: [
+		{
+			code: "clay",
+			key: true,
+			icon: { type: "item", code: "clay-blue" },
+			// Every kind of clay, for the cycling icon and the row in the guide
+			examples: ["clay-blue", "clay-red", "clay-fire"],
+			goal: { type: "have", match: ["clay-blue", "clay-red", "clay-fire"] }
+		},
+		{
+			code: "bowl",
+			icon: { type: "block", code: "bowl-blue-raw" },
+			handbook: "craftinginfo-clayforming",
+			// What the panel shows as the player works: start a clay forming surface, then shape the piece
+			stages: [
+				{ code: "start" },
+				{ code: "shape", when: { type: "block", match: ["clayform"], mode: "present" }, pick: ["bowl-*-raw"] }
+			],
+			goal: { type: "have", match: ["bowl-*-raw"] }
+		},
+		{
+			code: "pot",
+			icon: { type: "block", code: "claypot-blue-raw" },
+			handbook: "craftinginfo-clayforming",
+			// What the panel shows as the player works: start a clay forming surface, then shape the piece
+			stages: [
+				{ code: "start" },
+				{ code: "shape", when: { type: "block", match: ["clayform"], mode: "present" }, pick: ["claypot-*-raw"] }
+			],
+			goal: { type: "have", match: ["claypot-*-raw"] }
+		},
+		{
+			code: "fire",
+			key: true,
+			icon: { type: "block", code: "claypot-blue-fired" },
+			handbook: "block-pitkiln",
+			// Place the raw pieces, start the kiln with grass, finish and light it, wait for it to burn, then collect the fired pieces
+			stages: [
+				{ code: "place" },
+				{ code: "grass", when: { type: "block", match: ["bowl-*-raw", "claypot-*-raw", "storagevessel-*-raw"], mode: "present" } },
+				{ code: "build", when: { type: "block", match: ["pitkiln"], mode: "present" } },
+				// lit means it's finished and burning, nothing to do but wait
+				{ code: "burn", when: { type: "block", match: ["pitkiln"], mode: "present", attributes: { lit: true } } },
+				{ code: "collect", when: { type: "block", match: ["bowl-*-fired", "claypot-*-fired"], mode: "present" } }
+			],
+			goal: { type: "have", match: ["bowl-*-fired", "claypot-*-fired"] }
+		},
+		{
+			code: "meal",
+			key: true,
+			icon: { type: "block", code: "bowl-blue-meal" },
+			handbook: "craftinginfo-mealcooking",
+			stages: [
+				{ code: "cook", needs: [{ match: ["claypot-*-fired"] }] },
+				// The pot has gone into the lit firepit
+				{ code: "wait", when: { allOf: [
+					{ type: "block", match: ["firepit-lit"], mode: "present" },
+					{ not: { type: "have", match: ["claypot-*-fired"] } }
+				] } },
+				{ code: "serve", when: { anyOf: [
+					{ type: "have", match: ["claypot-*-cooked"] },
+					{ type: "block", match: ["claypot-*-cooked"], mode: "present" }
+				] }, needs: [{ match: ["bowl-*-fired"] }] }
+			],
+			goal: { type: "have", match: ["bowl-*-meal"] }
+		},
+		{
+			code: "vessel",
+			optional: true,
+			icon: { type: "block", code: "storagevessel-blue-fired" },
+			handbook: "craftinginfo-clayforming",
+			// Form it, then fire it in a pit kiln
+			stages: [
+				{ code: "start" },
+				{ code: "shape", when: { type: "block", match: ["clayform"], mode: "present" }, pick: ["storagevessel-*-raw"] },
+				{ code: "fire", when: { type: "have", match: ["storagevessel-*-raw"] } }
+			],
+			goal: {
+				anyOf: [
+					{ type: "have", match: ["storagevessel-*-fired"] },
+					{ type: "block", match: ["storagevessel-*-fired"], mode: "appears" }
+				]
+			}
+		},
+		{
+			code: "fireclay",
+			optional: true,
+			icon: { type: "item", code: "clay-fire" },
+			recipe: [],
+			goal: { type: "have", match: ["clay-fire"] }
+		}
+	]
+}

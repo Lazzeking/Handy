@@ -1,0 +1,6 @@
+{
+	// The game's asset files are JSON5 (comments, keys without quotes) even though they end in .json
+	"files.associations": {
+		"**/assets/**/*.json": "json5"
+	}
+}
